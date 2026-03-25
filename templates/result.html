@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CRM Prediction Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="container">
+    <h1>CRM Prediction Dashboard</h1>
+
+    <div class="card">
+        <h2>Revenue Prediction</h2>
+        <p><strong>₹{{ revenue | round(2) }}</strong></p>
+        <p>Estimated Revenue</p>
+    </div>
+
+    <div class="card">
+        <h2>Churn Prediction</h2>
+        <p>{{ churn | round(2) }}% Churn Rate</p>
+    </div>
+
+    <div class="card">
+        <h2>Data Quality Score</h2>
+        <p>{{ score }}% — {{ quality }}</p>
+    </div>
+
+    <h2>Revenue Analysis</h2>
+    <canvas id="revenueChart"></canvas>
+
+    <h2>Churn Risk</h2>
+    <canvas id="churnChart"></canvas>
+
+    <h2>Data Insights & Recommendations</h2>
+    <ul>
+        <li>Increase marketing campaigns during peak hours</li>
+        <li>Focus on customer satisfaction and retention strategies</li>
+    </ul>
+</div>
+
+<script>
+var ctx1 = document.getElementById('revenueChart').getContext('2d');
+new Chart(ctx1, {
+    type: 'bar',
+    data: {
+        labels: ['Predicted Revenue'],
+        datasets: [{
+            label: 'Revenue',
+            data: [{{ revenue | round(2) }}],
+            backgroundColor: '#007bff'
+        }]
+    }
+});
+
+var ctx2 = document.getElementById('churnChart').getContext('2d');
+new Chart(ctx2, {
+    type: 'pie',
+    data: {
+        labels: ['Loyal Customers', 'At Risk', 'High Churn'],
+        datasets: [{
+            data: [
+                100 - {{ churn | round(0) }},
+                {{ churn | round(0) }} * 0.3,
+                {{ churn | round(0) }} * 0.7
+            ],
+            backgroundColor: ['#4caf50', '#ff9800', '#f44336']
+        }]
+    }
+});
+</script>
+</body>
+</html>

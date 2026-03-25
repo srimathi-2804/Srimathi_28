@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CRM Prediction Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>Enter Business Data</h2>
+    <form method="POST" action="/predict">
+        <label>Number of Customers:</label>
+        <input type="number" name="customers" required><br>
+
+        <label>Average Order Value:</label>
+        <input type="number" step="0.01" name="order_value" required><br>
+
+        <label>Foot Traffic:</label>
+        <input type="number" name="foot_traffic" required><br>
+
+        <label>Operating Hours:</label>
+        <input type="number" name="operating_hours" required><br>
+
+        <label>Number of Employees:</label>
+        <input type="number" name="employees" required><br>
+
+        <label>Region:</label>
+        <select name="region" required>
+            <option value="0">Region 0</option>
+            <option value="1">Region 1</option>
+            <option value="2">Region 2</option>
+        </select><br>
+
+        <label>Season:</label>
+        <select name="season" required>
+            <option value="0">Spring</option>
+            <option value="1">Summer</option>
+            <option value="2">Autumn</option>
+            <option value="3">Winter</option>
+        </select><br>
+
+        <button type="submit">Predict</button>
+    </form>
+</div>
+</body>
+</html>
